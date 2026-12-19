@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#071115" />
+    <meta name="description" content="在深色中国航图上记录每一段飞机与火车旅程。" />
+    <title>迹线 JIXIAN · 中国行程地图</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script type="module" crossorigin src="./assets/index-mK_twa0U.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DLVCCtXB.css">
+  </head>
+  <body>
+    <div id="app">
+      <header class="app-header">
+        <a class="brand" href="./" aria-label="迹线首页">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none"><path d="M7 28.5 16.5 12l6.2 11.2L27.8 15 34 28.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="28.5" r="2.5" fill="currentColor"/><circle cx="34" cy="28.5" r="2.5" fill="currentColor"/><path d="M9 32h23" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3" opacity=".5"/></svg>
+          </span>
+          <span class="brand-copy"><strong>迹线</strong><small>JIXIAN · TRAVEL ATLAS</small></span>
+        </a>
+        <div class="header-status"><span class="status-dot"></span>本地私密存储</div>
+        <div class="header-actions">
+          <button class="button button-ghost" id="import-button" type="button" title="导入 JSON 备份">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>导入</span>
+          </button>
+          <button class="button button-ghost" id="backup-button" type="button" title="导出全部行程备份">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15V3m0 0 4 4m-4-4L8 7M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>备份</span>
+          </button>
+          <button class="button button-primary" id="export-image-button" type="button">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7.5h3l1.5-2h7l1.5 2h3a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8.5a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="13" r="4" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span>导出地图</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="map-stage" aria-label="中国行程地图">
+          <div class="map-grid" aria-hidden="true"></div>
+          <div class="map-coordinate coordinate-top" aria-hidden="true">N 53°33′</div>
+          <div class="map-coordinate coordinate-bottom" aria-hidden="true">N 18°10′</div>
+          <div id="map" role="img" aria-label="可拖动缩放的中国行程地图"></div>
+
+          <section class="stats-bar" aria-label="行程统计">
+            <div class="stat-item"><span class="stat-label">总次数</span><span class="stat-value"><strong id="stat-trips">0</strong><small>段</small></span></div>
+            <div class="stat-divider"></div>
+            <div class="stat-item"><span class="stat-label">总里程</span><span class="stat-value"><strong id="stat-distance">0</strong><small>km</small></span></div>
+            <div class="stat-divider"></div>
+            <div class="stat-item"><span class="stat-label">到访城市</span><span class="stat-value"><strong id="stat-cities">0</strong><small>座</small></span></div>
+            <div class="stat-divider"></div>
+            <div class="stat-item"><span class="stat-label">相当于绕地球</span><span class="stat-value"><strong id="stat-laps">0.00</strong><small>圈</small></span></div>
+          </section>
+
+          <div class="empty-state" id="empty-state">
+            <div class="empty-orbit" aria-hidden="true">
+              <svg viewBox="0 0 120 84" fill="none"><path d="M15 62C26 20 73 14 103 31" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 5"/><path d="m96 24 9 7-10 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="62" r="4" fill="currentColor"/><circle cx="15" cy="62" r="9" stroke="currentColor" opacity=".25"/><path d="m61 25 6-12 3 1-1 12 12 7-1 3-13-3-4 8-2-1 2-9-5-2 3-4Z" fill="currentColor"/></svg>
+            </div>
+            <p class="eyebrow">YOUR ATLAS STARTS HERE</p>
+            <h1>每一段出发，都有迹可循</h1>
+            <p>地图还是空白，录入第一段旅程，点亮你的中国。</p>
+            <button class="text-button" id="empty-add-button" type="button">录入第一段行程 <span>→</span></button>
+          </div>
+
+          <div class="map-toolbar" aria-label="地图控制">
+            <button id="zoom-in" type="button" title="放大" aria-label="放大地图"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+            <button id="zoom-out" type="button" title="缩小" aria-label="缩小地图"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+            <span></span>
+            <button id="reset-map" type="button" title="复位（也可双击地图）" aria-label="复位地图"><svg viewBox="0 0 24 24" fill="none"><path d="M4.8 9A8 8 0 1 1 4 14m.8-5V4m0 5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+
+          <div class="map-bottom-bar">
+            <div class="map-legend" aria-label="行程图例与图层控制">
+              <span class="legend-title">图例</span>
+              <div class="legend-item" id="legend-flight-item">
+                <button class="legend-toggle" data-layer="flight" type="button" aria-pressed="true" title="显示或隐藏飞机图层"><span class="legend-line"></span><span>飞机</span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M2 10s3-5 8-5 8 5 8 5-3 5-8 5-8-5-8-5Z" stroke="currentColor" stroke-width="1.2"/><circle cx="10" cy="10" r="2.3" stroke="currentColor" stroke-width="1.2"/></svg></button>
+                <label class="color-control" title="更换飞机颜色"><input id="flight-color" type="color" value="#62d9e8" aria-label="飞机路线颜色" /><span>颜色</span></label>
+              </div>
+              <div class="legend-item" id="legend-train-item">
+                <button class="legend-toggle" data-layer="train" type="button" aria-pressed="true" title="显示或隐藏火车图层"><span class="legend-line"></span><span>火车</span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M2 10s3-5 8-5 8 5 8 5-3 5-8 5-8-5-8-5Z" stroke="currentColor" stroke-width="1.2"/><circle cx="10" cy="10" r="2.3" stroke="currentColor" stroke-width="1.2"/></svg></button>
+                <label class="color-control" title="更换火车颜色"><input id="train-color" type="color" value="#efa84c" aria-label="火车路线颜色" /><span>颜色</span></label>
+              </div>
+            </div>
+            <div class="map-hint"><span>拖动平移</span><i>·</i><span>滚轮缩放</span><i>·</i><span>双击复位</span></div>
+          </div>
+        </section>
+
+        <aside class="sidebar" aria-label="行程管理面板">
+          <div class="panel-tabs" role="tablist" aria-label="行程面板">
+            <button id="add-tab" class="panel-tab active" type="button" role="tab" aria-selected="true" aria-controls="add-panel"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>添加行程</button>
+            <button id="records-tab" class="panel-tab" type="button" role="tab" aria-selected="false" aria-controls="records-panel">行程记录<span class="tab-count" id="tab-count">0</span></button>
+          </div>
+
+          <section id="add-panel" class="panel-content" role="tabpanel" aria-labelledby="add-tab">
+            <div class="panel-heading">
+              <div><p class="eyebrow">NEW JOURNEY</p><h2 id="form-title">记录新旅程</h2></div>
+              <span class="panel-heading-mark" aria-hidden="true">01</span>
+            </div>
+            <form id="trip-form" novalidate>
+              <fieldset class="transport-fieldset">
+                <legend>出行方式</legend>
+                <div class="transport-switch">
+                  <button class="transport-option" data-type="flight" type="button" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m21 16-8-4V4.8c0-1-.6-1.8-1-1.8s-1 .8-1 1.8V12l-8 4v2l8-2v4l-2 1.5V23l3-1 3 1v-1.5L13 20v-4l8 2v-2Z" fill="currentColor"/></svg>
+                    <span>飞机</span><small>FLIGHT</small><i></i>
+                  </button>
+                  <button class="transport-option active" data-type="train" type="button" aria-pressed="true">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3h10c2 0 3 1.3 3 3.5V15c0 2-1.2 3-3 3l2 3h-2l-2-2h-6l-2 2H5l2-3c-1.8 0-3-1-3-3V6.5C4 4.3 5 3 7 3Zm-1 4v5h12V7H6Zm1 8a1.3 1.3 0 1 0 0-2.6A1.3 1.3 0 0 0 7 15Zm10 0a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6Z" fill="currentColor"/></svg>
+                    <span>火车</span><small>RAILWAY</small><i></i>
+                  </button>
+                </div>
+              </fieldset>
+
+              <div class="route-fields">
+                <div class="city-field" id="from-field">
+                  <label for="from-city"><span class="field-index">A</span>出发城市</label>
+                  <div class="city-input-wrap">
+                    <input id="from-city" name="from" type="text" placeholder="城市名 / 拼音" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="from-suggestions" required />
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="3" stroke="currentColor" stroke-width="1.3"/><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1" opacity=".4"/></svg>
+                  </div>
+                  <div id="from-suggestions" class="suggestions" role="listbox"></div>
+                </div>
+                <button class="swap-button" id="swap-cities" type="button" title="交换出发与到达城市" aria-label="交换出发与到达城市"><svg viewBox="0 0 20 20" fill="none"><path d="m6 3-3 3 3 3M3 6h11a3 3 0 0 1 3 3v1m-3 7 3-3-3-3m3 3H6a3 3 0 0 1-3-3v-1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <div class="city-field" id="to-field">
+                  <label for="to-city"><span class="field-index">B</span>到达城市</label>
+                  <div class="city-input-wrap">
+                    <input id="to-city" name="to" type="text" placeholder="城市名 / 拼音" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="to-suggestions" required />
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 17s5-5.1 5-9A5 5 0 0 0 5 8c0 3.9 5 9 5 9Z" stroke="currentColor" stroke-width="1.3"/><circle cx="10" cy="8" r="1.6" stroke="currentColor" stroke-width="1.2"/></svg>
+                  </div>
+                  <div id="to-suggestions" class="suggestions" role="listbox"></div>
+                </div>
+              </div>
+
+              <div class="distance-preview" id="distance-preview" aria-live="polite">
+                <span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 14c3-8 8-9 14-8M3 14h4m-4 0v-4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>预计里程</span>
+                <strong id="distance-value">—</strong>
+                <small id="distance-method">直线距离 × 1.3</small>
+              </div>
+
+              <div class="detail-fields">
+                <div class="form-field"><label for="trip-date">出行日期</label><input id="trip-date" name="date" type="date" required /></div>
+                <div class="form-field"><label for="trip-number"><span id="number-label">车次</span><small>选填</small></label><input id="trip-number" name="number" type="text" maxlength="20" placeholder="如 G1" /></div>
+              </div>
+              <p class="form-error" id="form-error" role="alert"></p>
+              <div class="form-actions">
+                <button class="submit-button" type="submit"><span id="submit-label">添加到地图</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <button class="cancel-edit-button" id="cancel-edit" type="button" hidden>取消编辑</button>
+              </div>
+              <p class="storage-note"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="2" stroke="currentColor"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" stroke="currentColor"/></svg>仅保存在当前浏览器，建议定期备份</p>
+            </form>
+          </section>
+
+          <section id="records-panel" class="panel-content records-panel" role="tabpanel" aria-labelledby="records-tab" hidden>
+            <div class="panel-heading records-heading"><div><p class="eyebrow">TRAVEL ARCHIVE</p><h2>我的行程 <span id="records-count">0</span></h2></div><button id="clear-trips" class="clear-button" type="button" disabled>一键清空</button></div>
+            <div class="record-list" id="record-list"></div>
+            <div class="records-empty" id="records-empty"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M10 34c5-19 20-20 29-15M10 34h8m-8 0v-8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="10" cy="34" r="3" stroke="currentColor"/></svg><h3>还没有行程记录</h3><p>添加的飞机和火车旅程会显示在这里。</p><button id="records-add-button" class="text-button" type="button">去添加 <span>→</span></button></div>
+          </section>
+        </aside>
+      </main>
+      <input id="import-file" type="file" accept="application/json,.json" hidden />
+      <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+    </div>
+  </body>
+</html>
